@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f1eb">
+  <meta name="description" content="Получаем оригинальную афишу события по ссылке Яндекс Афиши">
+  <title>Билетная мастерская — получаем оригинальную афишу</title>
+  <style>{{TICKETLAB_CSS}}</style>
+</head>
+<body>
+<div class="shell">
+  <header><div class="logo"><b>✦</b><span>БИЛЕТНАЯ<br>МАСТЕРСКАЯ</span></div><div class="tag"><i></i>ПРОТОТИП · 01</div></header>
+  <section class="hero">
+    <div><div class="kicker">✳ От ссылки до подарочного билета</div><h1>Сначала получим <em>настоящую афишу.</em></h1><p class="desc">Вставь ссылку на мероприятие. Сайт попробует найти и показать оригинальное изображение с Яндекс Афиши — без нейросетей и подмены картинок.</p></div>
+    <div class="aside"><span>✧</span><div><strong>Проверяем самую сложную часть.</strong><br>Когда получение афиши станет надёжным, добавим компоновку билета и печать. Сейчас только реальное изображение.</div></div>
+  </section>
+  <main>
+    <div class="number">ШАГ 01 / ИСТОЧНИК</div><div class="toprow"><h2>Найти афишу мероприятия</h2><span class="badge">Яндекс Афиша</span></div>
+    <form id="form">
+      <label for="url">Ссылка на мероприятие</label>
+      <div class="formrow"><div class="inputwrap"><span>↗</span><input id="url" type="url" required placeholder="https://afisha.yandex.ru/krasnodar/..."></div><button class="primary" id="submit" type="submit">Получить афишу ↗</button></div>
+    </form>
+    <div class="samples">Попробовать ссылку:
+      <button type="button" class="sample" data-url="https://afisha.yandex.ru/krasnodar/theatre_show/shchelkunchik-interaktivnaia-skazka-masterskaia-dlia-detei-4-8-let">«Щелкунчик»</button>
+      <button type="button" class="sample" data-url="https://afisha.yandex.ru/krasnodar/concert/xolidayboy-tour">Xolidayboy</button>
+    </div>
+    <section id="result" aria-live="polite"><div id="message" role="status"></div>
+      <div id="details" hidden>
+        <div class="picture" id="picture"></div>
+        <div class="info"><p class="field">Мероприятие</p><p class="value" id="title"></p><p class="field">Площадка</p><p class="value small" id="venue"></p><p class="field">Источник изображения</p><p class="value small" id="source"></p>
+          <div class="actions"><a class="action" id="imageLink" href="#" target="_blank" rel="noopener noreferrer">↗ Открыть оригинал</a><button type="button" class="action" id="copy">⧉ Копировать адрес</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="steps"><strong>01 · Афиша</strong><span>—</span><span>02 · Билет</span><span>—</span><span>03 · Печать</span></div><div>Личный прототип. Изображения принадлежат правообладателям.</div></footer>
+</div>
+<script>{{TICKETLAB_JS}}</script>
+</body>
+</html>
