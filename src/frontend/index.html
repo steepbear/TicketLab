@@ -1,40 +1,50 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f4f1eb">
-  <meta name="description" content="Получаем оригинальную афишу события по ссылке Яндекс Афиши">
-  <title>Билетная мастерская — получаем оригинальную афишу</title>
-  <style>{{TICKETLAB_CSS}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f1eb">
+<title>Лаборатория билетов — конструктор</title>
+<style>{{TICKETLAB_CSS}}</style>
 </head>
 <body>
 <div class="shell">
-  <header><div class="logo"><b>✦</b><span>БИЛЕТНАЯ<br>МАСТЕРСКАЯ</span></div><div class="tag"><i></i>ПРОТОТИП · 01</div></header>
-  <section class="hero">
-    <div><div class="kicker">✳ От ссылки до подарочного билета</div><h1>Сначала получим <em>настоящую афишу.</em></h1><p class="desc">Вставь ссылку на мероприятие. Сайт попробует найти и показать оригинальное изображение с Яндекс Афиши — без нейросетей и подмены картинок.</p></div>
-    <div class="aside"><span>✧</span><div><strong>Проверяем самую сложную часть.</strong><br>Когда получение афиши станет надёжным, добавим компоновку билета и печать. Сейчас только реальное изображение.</div></div>
-  </section>
-  <main>
-    <div class="number">ШАГ 01 / ИСТОЧНИК</div><div class="toprow"><h2>Найти афишу мероприятия</h2><span class="badge">Яндекс Афиша</span></div>
-    <form id="form">
-      <label for="url">Ссылка на мероприятие</label>
-      <div class="formrow"><div class="inputwrap"><span>↗</span><input id="url" type="url" required placeholder="https://afisha.yandex.ru/krasnodar/..."></div><button class="primary" id="submit" type="submit">Получить афишу ↗</button></div>
-    </form>
-    <div class="samples">Попробовать ссылку:
-      <button type="button" class="sample" data-url="https://afisha.yandex.ru/krasnodar/theatre_show/shchelkunchik-interaktivnaia-skazka-masterskaia-dlia-detei-4-8-let">«Щелкунчик»</button>
-      <button type="button" class="sample" data-url="https://afisha.yandex.ru/krasnodar/concert/xolidayboy-tour">Xolidayboy</button>
-    </div>
-    <section id="result" aria-live="polite"><div id="message" role="status"></div>
-      <div id="details" hidden>
-        <div class="picture" id="picture"></div>
-        <div class="info"><p class="field">Мероприятие</p><p class="value" id="title"></p><p class="field">Площадка</p><p class="value small" id="venue"></p><p class="field">Источник изображения</p><p class="value small" id="source"></p>
-          <div class="actions"><a class="action" id="imageLink" href="#" target="_blank" rel="noopener noreferrer">↗ Открыть оригинал</a><button type="button" class="action" id="copy">⧉ Копировать адрес</button></div>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer><div class="steps"><strong>01 · Афиша</strong><span>—</span><span>02 · Билет</span><span>—</span><span>03 · Печать</span></div><div>Личный прототип. Изображения принадлежат правообладателям.</div></footer>
+<header class="header"><div class="brand"><span class="logo" aria-hidden="true">✦</span><div>Лаборатория билетов<small>Конструктор подарочных билетов</small></div></div><button id="reset" class="secondary" type="button">Новый билет</button></header>
+<main>
+<section class="source panel" aria-labelledby="sourceHeading">
+<h2 id="sourceHeading">Мероприятие</h2>
+<form id="form"><label for="url">Ссылка на Яндекс Афишу</label><div class="formrow"><input id="url" type="url" required placeholder="https://afisha.yandex.ru/…"><button id="submit" class="primary">Получить афишу</button></div></form>
+<div id="message" role="status" aria-live="polite">Вставьте ссылку или заполните сведения вручную.</div>
+<div id="sourceActions" class="source-actions" hidden><a id="imageLink" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a><button id="copy" class="text-button" type="button">Копировать адрес изображения</button></div>
+</section>
+<div class="workspace">
+<section class="panel editor" aria-labelledby="editorHeading">
+<h2 id="editorHeading">Настройки билета</h2>
+<fieldset><legend>Компоновка</legend><div class="layouts">
+<label class="layout"><input type="radio" name="layout" value="side" checked><span class="layout-icon side"><i></i><b></b></span><span>Афиша слева</span></label>
+<label class="layout"><input type="radio" name="layout" value="top"><span class="layout-icon top"><i></i><b></b></span><span>Афиша сверху</span></label>
+</div></fieldset>
+<div class="fields">
+<label>Название мероприятия<input id="eventTitle" maxlength="160" placeholder="Название концерта, спектакля…"></label>
+<label>Площадка<input id="venue" maxlength="120" placeholder="Место проведения"></label>
+<div class="pair"><label>Дата<input id="date" type="date"></label><label>Время<input id="time" type="time"></label></div>
+<label>Кому<input id="recipient" maxlength="80" placeholder="Имя получателя"></label>
+<label>Пожелание<textarea id="wish" maxlength="180" rows="3" placeholder="Необязательная надпись"></textarea></label>
+</div>
+</section>
+<section class="panel preview" aria-labelledby="previewHeading">
+<div class="preview-head"><div><h2 id="previewHeading">Предпросмотр</h2><small>Изменения отображаются сразу</small></div><button id="print" type="button" class="primary" disabled>Печать / PDF</button></div>
+<div class="stage">
+<article id="ticket" class="ticket side">
+<div class="art"><img id="poster" alt="Оригинальная афиша мероприятия" hidden><div id="placeholder" class="placeholder"><span>✦</span>Здесь будет афиша</div></div>
+<div class="ticket-info"><div class="eyebrow">ПОДАРОЧНЫЙ БИЛЕТ</div><h3 id="previewTitle">Название мероприятия</h3><div id="previewVenue" class="venue">Место проведения</div><div class="ticket-date"><span id="previewDate">Дата</span><span id="previewTime">Время</span></div><div id="gift" class="gift" hidden><small>ДЛЯ</small><strong id="previewRecipient"></strong></div><p id="previewWish" hidden></p><div class="disclaimer">Подарочный макет · Не является входным билетом</div></div>
+</article>
+</div>
+<p class="hint">Афиша и сведения находятся в отдельных областях. При печати можно выбрать «Сохранить как PDF» в браузере.</p>
+</section>
+</div>
+</main>
+<footer>Лаборатория билетов <span>Изображения принадлежат правообладателям.</span></footer>
 </div>
 <script>{{TICKETLAB_JS}}</script>
 </body>
