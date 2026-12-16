@@ -9,38 +9,38 @@
 </head>
 <body>
 <div class="shell">
-<header class="header"><div class="brand"><span class="logo" aria-hidden="true">✦</span><div>Лаборатория билетов<small>Конструктор подарочных билетов</small></div></div><button id="reset" class="secondary" type="button">Новый билет</button></header>
+<header class="header"><div class="brand"><span class="logo" aria-hidden="true">✦</span><div>Лаборатория билетов<small>Конструктор подарочных билетов</small></div></div><div class="header-actions"><button id="reset" class="secondary" type="button">Новый билет</button><button id="print" type="button" class="primary" disabled>Печать / PDF</button></div></header>
 <main>
 <section class="source panel" aria-labelledby="sourceHeading">
-<h2 id="sourceHeading">Мероприятие</h2>
+<h2 id="sourceHeading"><span class="step">01</span> Источник мероприятия</h2>
 <form id="form"><label for="url">Ссылка на Яндекс Афишу</label><div class="formrow"><input id="url" type="url" required placeholder="https://afisha.yandex.ru/…"><button id="submit" class="primary">Получить афишу</button></div></form>
-<div id="message" role="status" aria-live="polite">Вставьте ссылку или заполните сведения вручную.</div>
+<div id="message" role="status" aria-live="polite">Вставьте ссылку на мероприятие. Название и площадку можно исправить вручную.</div>
 <div id="sourceActions" class="source-actions" hidden><a id="imageLink" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a><button id="copy" class="text-button" type="button">Копировать адрес изображения</button></div>
 </section>
 <div class="workspace">
 <section class="panel editor" aria-labelledby="editorHeading">
-<h2 id="editorHeading">Настройки билета</h2>
+<h2 id="editorHeading"><span class="step">02</span> Настройки билета</h2>
 <fieldset><legend>Компоновка</legend><div class="layouts">
 <label class="layout"><input type="radio" name="layout" value="side" checked><span class="layout-icon side"><i></i><b></b></span><span>Афиша слева</span></label>
 <label class="layout"><input type="radio" name="layout" value="top"><span class="layout-icon top"><i></i><b></b></span><span>Афиша сверху</span></label>
 </div></fieldset>
-<div class="fields">
+<div class="fields"><h3 class="group-heading">Реквизиты мероприятия</h3>
 <label>Название мероприятия<input id="eventTitle" maxlength="160" placeholder="Название концерта, спектакля…"></label>
 <label>Площадка<input id="venue" maxlength="120" placeholder="Место проведения"></label>
 <div class="pair"><label>Дата<input id="date" type="date"></label><label>Время<input id="time" type="time"></label></div>
-<label>Кому<input id="recipient" maxlength="80" placeholder="Имя получателя"></label>
+<h3 class="group-heading">Персонализация</h3><label>Кому<input id="recipient" maxlength="80" placeholder="Имя получателя"></label>
 <label>Пожелание<textarea id="wish" maxlength="180" rows="3" placeholder="Необязательная надпись"></textarea></label>
 </div>
 </section>
 <section class="panel preview" aria-labelledby="previewHeading">
-<div class="preview-head"><div><h2 id="previewHeading">Предпросмотр</h2><small>Изменения отображаются сразу</small></div><button id="print" type="button" class="primary" disabled>Печать / PDF</button></div>
-<div class="stage">
+<div class="preview-head"><div><h2 id="previewHeading"><span class="step">03</span> Предпросмотр</h2><small>Изменения отображаются сразу</small></div><span id="readiness" class="readiness" role="status">Нет афиши</span></div>
+<div class="preview-tools"><span id="layoutName">Афиша слева</span><button id="jumpEditor" class="text-button" type="button">К настройкам</button></div><div class="stage">
 <article id="ticket" class="ticket side">
 <div class="art"><img id="poster" alt="Оригинальная афиша мероприятия" hidden><div id="placeholder" class="placeholder"><span>✦</span>Здесь будет афиша</div></div>
 <div class="ticket-info"><div class="eyebrow">ПОДАРОЧНЫЙ БИЛЕТ</div><h3 id="previewTitle">Название мероприятия</h3><div id="previewVenue" class="venue">Место проведения</div><div class="ticket-date"><span id="previewDate">Дата</span><span id="previewTime">Время</span></div><div id="gift" class="gift" hidden><small>ДЛЯ</small><strong id="previewRecipient"></strong></div><p id="previewWish" hidden></p><div class="disclaimer">Подарочный макет · Не является входным билетом</div></div>
 </article>
 </div>
-<p class="hint">Афиша и сведения находятся в отдельных областях. При печати можно выбрать «Сохранить как PDF» в браузере.</p>
+<p class="hint" id="printHint">Для печати загрузите афишу и заполните название мероприятия.</p>
 </section>
 </div>
 </main>

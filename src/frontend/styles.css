@@ -6,3 +6,32 @@
 @media(max-width:850px){.workspace{grid-template-columns:1fr}.stage{min-height:320px}.shell{padding:0 15px}}@media(max-width:520px){.header{padding:15px 0}.brand{font-size:15px}.brand small{font-size:10px}.logo{width:34px;height:34px}.panel{padding:15px}.formrow{flex-direction:column;align-items:stretch}.stage{padding:12px}.ticket.side{grid-template-columns:38% 62%}.art{min-height:200px}.ticket-info{padding:13px;gap:8px}.ticket h3{font-size:18px}.preview-head{flex-wrap:wrap}footer{flex-direction:column}}
 @page{size:A4 landscape;margin:12mm}
 @media print{html,body{background:white!important}.shell{padding:0;max-width:none}.header,.source,.editor,.preview-head,.hint,footer{display:none!important}.workspace{display:block}.preview,.stage{display:block;background:none;border:0;padding:0;min-height:0;overflow:visible}.ticket{width:180mm;max-width:100%;margin:0 auto;box-shadow:none;border:1px solid #dcded6;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.ticket.top{width:120mm;max-width:100%}.ticket-info{padding:8mm}.art img{max-height:100mm}.top .art{height:55mm;min-height:0}.ticket h3{font-size:24pt}}
+
+/* Compact workspace; ticket artwork remains unchanged. */
+@media screen{
+.shell{max-width:none;padding:0 25px}
+.header{padding:15px 0;margin-bottom:14px}
+.header-actions{display:flex;gap:8px;align-items:center}
+.panel{padding:17px;border-radius:11px}
+.source{margin-bottom:14px}
+.source h2{margin-bottom:10px}
+.workspace{grid-template-columns:minmax(285px,335px) minmax(0,1fr);gap:14px}
+.editor h2{margin-bottom:13px}
+.step{font-size:11px;font-weight:800;color:var(--accent);margin-right:6px;letter-spacing:.08em}
+.group-heading{margin:3px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.fields{gap:10px}
+fieldset{margin-bottom:12px}
+.layout{padding:9px 5px;gap:5px}
+.layout-icon{width:54px;height:34px}
+input:not([type=radio]),textarea{padding:8px 10px;margin-top:5px}
+.preview{position:sticky;top:14px}
+.preview-head{margin-bottom:12px}
+.preview-tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;color:var(--muted);font-size:12px}
+.readiness{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:6px 9px;text-align:center}
+.readiness.ready{color:#286745;border-color:#b8d3bf;background:#f1f7f2}
+.stage{min-height:clamp(340px,52vh,620px)}
+#jumpEditor{display:none}
+@media(max-width:850px){.shell{padding:0 15px}.workspace{grid-template-columns:1fr}.preview{position:static}#jumpEditor{display:inline}.stage{min-height:300px}}
+@media(max-width:520px){.header{flex-wrap:wrap}.header-actions{width:100%}.header-actions button{flex:1}.panel{padding:13px}.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.preview-head{align-items:flex-start}.readiness{max-width:130px}}
+}
+@media print{.preview-tools{display:none!important}}

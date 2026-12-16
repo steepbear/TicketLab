@@ -5,7 +5,9 @@ let lastImage = '', requestId = 0, controller = null, loading = false, imageRead
 function status(kind,text){msg.className=kind;msg.textContent=text;}
 function render(){
   const value = id => $('#'+id).value.trim();
-  $('#ticket').className='ticket '+document.querySelector('input[name=layout]:checked').value;
+  const layout=document.querySelector('input[name=layout]:checked').value;
+  $('#ticket').className='ticket '+layout;
+  $('#layoutName').textContent=layout==='side'?'Афиша слева':'Афиша сверху';
   $('#previewTitle').textContent=value('eventTitle')||'Название мероприятия';
   $('#previewVenue').textContent=value('venue')||'Место проведения';
   const date=value('date');
@@ -15,7 +17,13 @@ function render(){
   $('#gift').hidden=!value('recipient');
   $('#previewWish').textContent=value('wish');
   $('#previewWish').hidden=!value('wish');
-  $('#print').disabled=loading||!value('eventTitle')||!imageReady;
+  const reason=loading?'Получаем афишу':!imageReady?'Нет загруженной афиши':!value('eventTitle')?'Нет названия':'';
+  $('#print').disabled=Boolean(reason);
+  $('#print').title=reason||'Открыть диалог печати';
+  $('#readiness').textContent=reason||'Готов к печати';
+  $('#readiness').classList.toggle('ready',!reason);
+  $('#printHint').textContent=reason?'Для печати загрузите афишу и заполните название мероприятия.':'Проверьте сведения. В диалоге печати можно выбрать «Сохранить как PDF».';
+  $('#reset').disabled=!loading&&!lastImage&&!input.value&&!fields.some(id=>value(id))&&layout==='side';
 }
 function clearPoster(){
   lastImage='';imageReady=false;
@@ -28,10 +36,11 @@ function cancelLoad(){
   submit.disabled=false;submit.textContent='Получить афишу';
 }
 async function load(){
-  cancelLoad();clearPoster();render();
   let u;
   try{u=new URL(input.value.trim());if(u.protocol!=='https:'||u.hostname!=='afisha.yandex.ru')throw Error();}
   catch{status('error','Нужна ссылка на мероприятие с https://afisha.yandex.ru/');return;}
+  if(lastImage&&!window.confirm('Заменить афишу, название и площадку текущего билета?'))return;
+  cancelLoad();
   const id=requestId;controller=new AbortController();loading=true;submit.disabled=true;submit.textContent='Ищем…';render();
   status('','Получаем оригинальную афишу…');
   try{
@@ -41,6 +50,7 @@ async function load(){
     if(!response.ok)throw Error(data.error||'Не удалось получить мероприятие.');
     const image=new URL(data.imageUrl);
     if(image.protocol!=='https:')throw Error('Некорректный адрес изображения.');
+    clearPoster();
     $('#eventTitle').value=data.title||'';$('#venue').value=data.venue||'';
     lastImage=image.href;$('#imageLink').href=lastImage;$('#sourceActions').hidden=false;
     const poster=$('#poster');
@@ -53,8 +63,10 @@ async function load(){
 }
 $('#form').addEventListener('submit',e=>{e.preventDefault();load();});
 fields.forEach(id=>$('#'+id).addEventListener('input',render));
+input.addEventListener('input',render);
+$('#jumpEditor').addEventListener('click',()=>{$('#editorHeading').scrollIntoView({block:'start'});$('#eventTitle').focus({preventScroll:true});});
 document.querySelectorAll('input[name=layout]').forEach(el=>el.addEventListener('change',render));
 $('#copy').addEventListener('click',async()=>{if(!lastImage)return;try{await navigator.clipboard.writeText(lastImage);$('#copy').textContent='✓ Скопировано';}catch{window.prompt('Скопируйте адрес:',lastImage);}});
-$('#reset').addEventListener('click',()=>{if((input.value||fields.some(id=>$('#'+id).value))&&!window.confirm('Очистить текущий билет?'))return;cancelLoad();clearPoster();input.value='';fields.forEach(id=>$('#'+id).value='');document.querySelector('input[value=side]').checked=true;status('','Вставьте ссылку или заполните сведения вручную.');render();input.focus();});
+$('#reset').addEventListener('click',()=>{if((input.value||lastImage||fields.some(id=>$('#'+id).value)||document.querySelector('input[name=layout]:checked').value!=='side')&&!window.confirm('Очистить текущий билет?'))return;cancelLoad();clearPoster();input.value='';fields.forEach(id=>$('#'+id).value='');document.querySelector('input[value=side]').checked=true;status('','Вставьте ссылку на мероприятие. Название и площадку можно исправить вручную.');render();input.focus();});
 $('#print').addEventListener('click',()=>{if(!$('#print').disabled)window.print();});
 render();
